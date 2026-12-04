@@ -258,5 +258,87 @@ btn.textContent='Đã gửi thông tin';
 });
 })();
 </script>
+<!-- ===== PAD CHATBOT: dán đoạn này vào index.html, NGAY TRƯỚC thẻ </body> ===== -->
+<style>
+#pc{position:fixed;right:16px;bottom:16px;z-index:40;font-family:'Be Vietnam Pro',Arial,sans-serif}
+@media(max-width:700px){#pc{bottom:78px}}
+#pcq button,#pcf button,#pc input{font-family:'Be Vietnam Pro',Inter,Arial,sans-serif}
+#pc .h,#pc .h span{font-family:'Montserrat','Be Vietnam Pro',Arial,sans-serif}
+#pcb{background:#6D0909;color:#fff;border:2px solid #DACBB6;border-radius:30px;padding:13px 20px;font:700 13px 'Montserrat',Arial,sans-serif;letter-spacing:.06em;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.3)}
+#pct{position:absolute;right:0;bottom:56px;width:220px;background:#fff;color:#171717;padding:12px 14px;font-size:14px;line-height:1.5;border-left:4px solid #6D0909;box-shadow:0 6px 20px rgba(0,0,0,.25);cursor:pointer}
+#pcw{position:absolute;right:0;bottom:56px;width:350px;max-width:calc(100vw - 32px);height:480px;max-height:calc(100vh - 150px);background:#fff;color:#171717;display:flex;flex-direction:column;box-shadow:0 10px 36px rgba(0,0,0,.35)}
+#pcw[hidden],#pct[hidden]{display:none}
+#pc .h{background:#6D0909;color:#fff;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;font:700 14px 'Montserrat',Arial,sans-serif}
+#pc .h button{background:none;border:0;color:#fff;font-size:24px;line-height:1;cursor:pointer}
+#pcm{flex:1;overflow-y:auto;padding:14px;background:#F6F1E9}
+#pc .m{max-width:86%;padding:10px 13px;margin-bottom:10px;font-size:14px;line-height:1.55;white-space:pre-line}
+#pc .b{background:#fff;border:1px solid #e4dccf}
+#pc .u{background:#6D0909;color:#fff;margin-left:auto}
+#pcq{padding:4px 12px 8px;display:flex;flex-wrap:wrap;gap:6px;background:#F6F1E9;max-height:130px;overflow-y:auto}
+#pcq button{background:#fff;color:#6D0909;border:1.5px solid #6D0909;padding:7px 11px;font-size:13px;cursor:pointer;font-family:inherit}
+#pcq button:hover{background:#6D0909;color:#fff}
+#pcf{display:flex;border-top:1px solid #e4dccf}
+#pci{flex:1;border:0;padding:13px;font-size:14px;font-family:inherit;min-width:0;color:#171717;background:#fff}
+#pcf button{background:#DACBB6;color:#171717;border:0;padding:0 16px;font-weight:700;cursor:pointer}
+</style>
+<div id="pc">
+<div id="pct" hidden>Xin chào 👋 Bạn cần PAD hỗ trợ gì không ạ?</div>
+<div id="pcw" hidden>
+<div class="h"><span>Trợ lý PAD Interior</span><button id="pcx" type="button" aria-label="Đóng">×</button></div>
+<div id="pcm"></div><div id="pcq"></div>
+<form id="pcf"><input id="pci" placeholder="Nhập tin nhắn..." autocomplete="off"><button>Gửi</button></form>
+</div>
+<button id="pcb" type="button">💬 HỖ TRỢ</button>
+</div>
+<script>
+(function(){
+// DÁN CÙNG LINK GOOGLE APPS SCRIPT (giống dòng ENDPOINT của form) VÀO ĐÂY
+var ENDPOINT='https://script.google.com/macros/s/AKfycbyIZ8tykxJC8EH89hq6o2x3PPCbXeCj8Uats-TeB3H5WDGeSiIcI0qX6Ulcz3vSExW8Lg/exec';
+var HOT='0988.011.110';
+var $=function(i){return document.getElementById(i)};
+var M=$('pcm'),Q=$('pcq'),I=$('pci'),W=$('pcw'),T=$('pct'),step=null,lead={},started=false;
+var KB={
+quy:'PAD làm việc theo 8 bước: tiếp nhận nhu cầu, khảo sát hiện trạng, lên mặt bằng bố trí, thiết kế phối cảnh 3D, bóc tách kỹ thuật, báo giá chi tiết, sản xuất – thi công – lắp đặt, và nghiệm thu – bàn giao – bảo hành.\nMỗi giai đoạn đều được thống nhất với khách hàng trước khi sang bước tiếp theo.',
+gia:'PAD báo giá chi tiết theo từng hạng mục, sau khi đã có mặt bằng, phối cảnh và bản vẽ kỹ thuật. Vật liệu, quy cách và phạm vi công việc được làm rõ để khách chủ động theo dõi ngân sách, và mọi thay đổi ảnh hưởng chi phí đều được trao đổi, thống nhất trước khi thực hiện.\nĐể có báo giá sát thực tế, đội ngũ cần biết loại công trình và diện tích. Bạn có thể để lại thông tin để PAD tư vấn nhé.',
+xuong:'PAD có 10 năm phát triển, nhà máy sản xuất 2.600m² và đội ngũ hơn 60 nhân sự. PAD thực hiện trọn gói từ thiết kế, sản xuất đến thi công, nên bản vẽ kỹ thuật, gia công và lắp đặt được đồng bộ.',
+duan:'PAD thực hiện nội thất cho căn hộ, nhà phố, biệt thự, khách sạn và villa nghỉ dưỡng. Bạn kéo lên mục "Dự án" trên trang để xem, hoặc để lại thông tin để PAD gửi dự án phù hợp với nhu cầu của bạn.',
+vatlieu:'PAD lựa chọn vật liệu theo đặc điểm không gian, phong cách, công năng và ngân sách từng công trình, gồm gỗ công nghiệp và vật liệu phủ bề mặt, gỗ tự nhiên, phụ kiện và giải pháp kết cấu. Chủng loại cụ thể được làm rõ trong bước tư vấn và báo giá.',
+baohanh:'Công trình được kiểm tra trước khi nghiệm thu và bàn giao, sau đó PAD thực hiện chính sách bảo hành theo thỏa thuận. Điều khoản chi tiết sẽ được trao đổi cụ thể khi tư vấn.',
+lienhe:'Bạn có thể gọi hotline '+HOT+' hoặc để lại thông tin ngay tại đây, PAD sẽ liên hệ lại.',
+nf:'Câu này mình chưa có thông tin chính xác để trả lời. Bạn để lại thông tin hoặc gọi hotline '+HOT+' để đội ngũ PAD trả lời trực tiếp nhé.'
+};
+var RX=[[/quy trinh|buoc|tien do|thoi gian|bao lau/,'quy'],[/gia|chi phi|bao nhieu|ngan sach|bao gia/,'gia'],[/xuong|nha may|nang luc|nhan su|kinh nghiem/,'xuong'],[/du an|cong trinh|mau|portfolio|hinh anh/,'duan'],[/vat lieu|go |phu kien/,'vatlieu'],[/bao hanh|nghiem thu|ban giao/,'baohanh'],[/lien he|hotline|dia chi|so dien thoai|zalo|email/,'lienhe']];
+function norm(s){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d')}
+function add(t,me){var d=document.createElement('div');d.className='m '+(me?'u':'b');d.textContent=t;M.appendChild(d);M.scrollTop=M.scrollHeight}
+function chips(a){Q.innerHTML='';a.forEach(function(x){var b=document.createElement('button');b.type='button';b.textContent=x[0];b.onclick=function(){add(x[0],1);x[1]()};Q.appendChild(b)})}
+function ans(k){add(KB[k]);menu()}
+function menu(){chips([['Quy trình làm việc',function(){ans('quy')}],['Báo giá & chi phí',function(){ans('gia')}],['Năng lực xưởng',function(){ans('xuong')}],['Dự án đã làm',function(){ans('duan')}],['Vật liệu',function(){ans('vatlieu')}],['Bảo hành',function(){ans('baohanh')}],['Nhận tư vấn, gọi lại cho tôi',startLead]])}
+function startLead(){lead={};step='name';Q.innerHTML='';add('Rất vui được hỗ trợ bạn! Cho PAD xin họ và tên của bạn nhé?');I.focus()}
+function askType(){step='type';add('Bạn đang cần nội thất cho loại công trình nào?');chips(['Căn hộ','Nhà phố','Biệt thự','Khách sạn / Villa','Công trình khác'].map(function(t){return [t,function(){lead.type=t;askArea()}]}))}
+function askArea(){step='area';add('Diện tích dự kiến khoảng bao nhiêu? (ví dụ 80m², 120m²). Nếu chưa rõ bạn bấm "Chưa xác định".');chips([['Chưa xác định',function(){lead.area='Chưa xác định';send()}]])}
+function send(){
+step=null;Q.innerHTML='';add('Đang gửi thông tin...');
+if(ENDPOINT.indexOf('http')!==0){add('Chưa gửi được thông tin. Bạn vui lòng gọi hotline '+HOT+' để PAD hỗ trợ ngay nhé.');menu();return}
+fetch(ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({name:lead.name,phone:lead.phone,type:lead.type||'',area:lead.area||'',hp:'',page:location.href,ref:'chatbot'})})
+.then(function(){add('Cảm ơn '+lead.name+'! PAD Interior đã nhận thông tin và sẽ liên hệ với bạn trong thời gian sớm nhất. Nếu cần gấp, bạn gọi hotline '+HOT+' nhé.');menu()})
+.catch(function(){add('Chưa gửi được thông tin. Bạn vui lòng gọi hotline '+HOT+' nhé.');menu()})}
+function handle(t){
+if(step==='name'){lead.name=t;step='phone';add('Chào '+t+'! Số điện thoại để PAD liên hệ là gì ạ?');return}
+if(step==='phone'){if(!/^[0-9+.\s-]{9,15}$/.test(t)){add('Số điện thoại chưa hợp lệ, bạn nhập lại giúp mình nhé.');return}lead.phone=t;askType();return}
+if(step==='type'){lead.type=t;askArea();return}
+if(step==='area'){lead.area=t;send();return}
+var n=norm(t);
+if(/tu van|goi lai|dang ky|de lai/.test(n)){startLead();return}
+for(var i=0;i<RX.length;i++){if(RX[i][0].test(n)){ans(RX[i][1]);return}}
+add(KB.nf);menu()}
+function open(){T.hidden=true;W.hidden=false;if(!started){started=true;add('Xin chào! Mình là trợ lý của PAD Interior. Bạn muốn tìm hiểu về điều gì?');menu()}}
+$('pcb').onclick=function(){W.hidden?open():(W.hidden=true)};
+$('pcx').onclick=function(){W.hidden=true};
+T.onclick=open;
+$('pcf').onsubmit=function(e){e.preventDefault();var t=I.value.trim();if(!t)return;I.value='';add(t,1);handle(t)};
+setTimeout(function(){if(W.hidden&&!started)T.hidden=false},4000);
+})();
+</script>
+<!-- ===== HẾT PHẦN CHATBOT ===== -->
 </body>
 </html>
