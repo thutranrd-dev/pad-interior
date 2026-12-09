@@ -103,6 +103,13 @@ footer{background:var(--ink);color:#cfc6b8;padding:44px 0;text-align:center;font
 footer b{display:block;font:800 18px var(--head);letter-spacing:.2em;color:#fff}
 footer .t{font:500 12px var(--head);letter-spacing:.24em;color:var(--beige);margin:10px 0}
 footer small{display:block;margin-top:20px;opacity:.6}
+#giai-phap .grid,#du-an .grid,#nang-luc .grid,#quy-trinh .grid,#khach-hang .grid{row-gap:0}
+#giai-phap .card,#du-an .proj,#nang-luc .card,#quy-trinh .card,#khach-hang .card{display:grid;grid-template-rows:subgrid;row-gap:0;margin-bottom:22px;align-content:start}
+#giai-phap .card{grid-row:span 5}
+#quy-trinh .card{grid-row:span 3}
+#nang-luc .card,#khach-hang .card{grid-row:span 2}
+#du-an .proj{grid-row:span 3;min-height:0}
+#du-an .proj::before{content:"";min-height:150px}
 </style>
 </head>
 <body>
@@ -113,9 +120,9 @@ footer small{display:block;margin-top:20px;opacity:.6}
 
 <main id="top">
 <div class="hero"><div class="wrap">
-<div class="eyebrow">PAD Interior | Design – Manufacturing – Construction</div>
+<div class="eyebrow">PAD Interior |Manufacturing – Construction</div>
 <h1>Kiến tạo không gian sống <em>chỉn chu &amp; bền vững</em></h1>
-<p>Một không gian đẹp không chỉ bắt đầu từ ý tưởng thiết kế, mà còn được tạo nên bởi sự đồng bộ trong sản xuất, thi công và hoàn thiện. Với 10 năm phát triển, PAD Interior cung cấp giải pháp thiết kế, sản xuất và thi công nội thất, đồng hành cùng khách hàng trong từng giai đoạn kiến tạo không gian sống và kinh doanh.</p>
+<p>Một không gian đẹp không chỉ bắt đầu từ ý tưởng, mà còn được tạo nên bởi sự đồng bộ trong sản xuất, thi công và hoàn thiện. Với 10 năm phát triển, PAD Interior cung cấp giải pháp sản xuất và thi công nội thất, đồng hành cùng khách hàng trong từng giai đoạn kiến tạo không gian sống và kinh doanh.</p>
 <div class="cta"><a class="btn" href="#tu-van" style="background:var(--beige);color:var(--ink);border-color:var(--beige)">Nhận tư vấn ngay</a><a class="btn ghost" href="#du-an">Khám phá dự án</a></div>
 <div class="stats"><div><b>10</b><span>Năm phát triển</span></div><div><b>2.600m²</b><span>Nhà máy</span></div><div><b>60+</b><span>Nhân sự</span></div></div>
 </div></div>
@@ -125,11 +132,11 @@ footer small{display:block;margin-top:20px;opacity:.6}
 <h2>Một công trình đẹp không chỉ nằm trên bản vẽ</h2>
 <p class="lead">Đầu tư cho nội thất là một quyết định quan trọng, đòi hỏi sự cân nhắc về thẩm mỹ, ngân sách và chất lượng sử dụng lâu dài. Tuy nhiên, quá trình triển khai thực tế đôi khi không diễn ra như kỳ vọng ban đầu.</p>
 <div class="grid g3">
-<div class="card"><div class="num">01</div><h3>Bản vẽ 3D đẹp, thực tế liệu có giống như mong đợi?</h3><p>Sự khác biệt giữa phối cảnh và công trình hoàn thiện có thể đến từ vật liệu, tỷ lệ, kỹ thuật sản xuất hoặc cách thức thi công.</p><h4>PAD giải quyết bằng cách</h4><ul><li>Tư vấn phương án dựa trên hiện trạng và nhu cầu thực tế.</li><li>Làm rõ vật liệu, kích thước, cấu tạo trước khi sản xuất.</li><li>Kết nối bản vẽ thiết kế với bản vẽ kỹ thuật và thi công.</li><li>Kiểm tra chất lượng theo phương án đã thống nhất.</li></ul></div>
+<div class="card"><div class="num">01</div><h3>Bản vẽ 3D đẹp, thực tế liệu có giống như mong đợi?</h3><p>Sự khác biệt giữa phối cảnh và công trình hoàn thiện có thể đến từ vật liệu, tỷ lệ, kỹ thuật sản xuất hoặc cách thức thi công.</p><h4>PAD giải quyết bằng cách</h4><ul><li>Tư vấn phương án dựa trên hiện trạng và nhu cầu thực tế.</li><li>Làm rõ vật liệu, kích thước, cấu tạo trước khi sản xuất.</li><li>Kết nối bản vẽ kỹ thuật và thi công.</li><li>Kiểm tra chất lượng theo phương án đã thống nhất.</li></ul></div>
 <div class="card"><div class="num">02</div><h3>Ngân sách ban đầu và chi phí thực tế không đồng nhất?</h3><p>Hạng mục chưa bóc tách rõ, thay đổi vật liệu hoặc phát sinh trong quá trình triển khai có thể khiến tổng chi phí vượt dự kiến.</p><h4>PAD giải quyết bằng cách</h4><ul><li>Bóc tách và báo giá theo từng hạng mục cụ thể.</li><li>Làm rõ chủng loại vật liệu, quy cách, phạm vi công việc.</li><li>Trao đổi và thống nhất trước mọi thay đổi ảnh hưởng chi phí.</li><li>Giúp khách hàng chủ động theo dõi ngân sách.</li></ul></div>
-<div class="card"><div class="num">03</div><h3>Tiến độ thi công kéo dài, ảnh hưởng kế hoạch sử dụng?</h3><p>Phối hợp giữa nhiều đơn vị thiết kế, sản xuất, thi công có thể thiếu đồng bộ, ảnh hưởng thời gian hoàn thiện.</p><h4>PAD giải quyết bằng cách</h4><ul><li>Đồng bộ các công đoạn từ thiết kế, sản xuất đến lắp đặt.</li><li>Xây dựng kế hoạch triển khai theo từng giai đoạn.</li><li>Phối hợp các bộ phận để kiểm soát tiến độ.</li><li>Cập nhật tình hình và xử lý vấn đề phát sinh.</li></ul></div>
+<div class="card"><div class="num">03</div><h3>Tiến độ thi công kéo dài, ảnh hưởng kế hoạch sử dụng?</h3><p>Phối hợp giữa nhiều đơn vị sản xuất, thi công có thể thiếu đồng bộ, ảnh hưởng thời gian hoàn thiện.</p><h4>PAD giải quyết bằng cách</h4><ul><li>Đồng bộ các công đoạn từ sản xuất đến lắp đặt.</li><li>Xây dựng kế hoạch triển khai theo từng giai đoạn.</li><li>Phối hợp các bộ phận để kiểm soát tiến độ.</li><li>Cập nhật tình hình và xử lý vấn đề phát sinh.</li></ul></div>
 </div>
-<div class="closing">PAD hướng đến việc kiểm soát đồng bộ từ bản vẽ đến thực tế, để mỗi quyết định về thiết kế, vật liệu và thi công đều được thống nhất rõ ràng ngay từ đầu.</div>
+<div class="closing">PAD hướng đến việc kiểm soát đồng bộ từ bản vẽ đến thực tế, để mỗi quyết định về vật liệu và thi công đều được thống nhất rõ ràng ngay từ đầu.</div>
 <div class="center"><a class="btn out" href="#tu-van">Tìm giải pháp nội thất cùng PAD</a></div>
 </div></section>
 
@@ -140,7 +147,7 @@ footer small{display:block;margin-top:20px;opacity:.6}
 <div class="grid g4">
 <div class="proj" style="background-image:linear-gradient(180deg,rgba(23,23,23,.1),rgba(23,23,23,.88)),url('images/anh1.jpg.PNG');background-size:cover;background-position:center"><h3>CĂN HỘ | APARTMENT</h3><p>Tối ưu diện tích, tổ chức công năng khoa học và tạo sự kết nối hài hòa giữa các khu vực sinh hoạt.</p></div>
 <div class="proj" style="background-image:linear-gradient(180deg,rgba(23,23,23,.1),rgba(23,23,23,.88)),url('images/anh2.jpg.JPG');background-size:cover;background-position:center"><h3>NHÀ PHỐ | TOWNHOUSE</h3><p>Khai thác hiệu quả diện tích, giải quyết bài toán bố trí không gian và đảm bảo tính thống nhất tổng thể.</p></div>
-<div class="proj" style="background-image:linear-gradient(180deg,rgba(23,23,23,.1),rgba(23,23,23,.88)),url('images/anh3.jpg.JPG');background-size:cover;background-position:center"><h3>BIỆT THỰ | VILLA</h3><p>Chú trọng tỷ lệ không gian, ngôn ngữ thiết kế và sự đồng bộ về vật liệu, nội thất, chi tiết hoàn thiện.</p></div>
+<div class="proj" style="background-image:linear-gradient(180deg,rgba(23,23,23,.1),rgba(23,23,23,.88)),url('images/anh3.jpg.JPG');background-size:cover;background-position:center"><h3>BIỆT THỰ | VILLA</h3><p>Chú trọng tỷ lệ không gian, sự đồng bộ về vật liệu, nội thất, chi tiết hoàn thiện.</p></div>
 <div class="proj" style="background-image:linear-gradient(180deg,rgba(23,23,23,.1),rgba(23,23,23,.88)),url('images/anh4.jpg.JPG');background-size:cover;background-position:center"><h3>KHÁCH SẠN &amp; VILLA NGHỈ DƯỠNG</h3><p>Kiến tạo không gian lưu trú thẩm mỹ, chú trọng trải nghiệm khách hàng và định hướng vận hành.</p></div>
 </div>
 <div class="center"><a class="btn out" href="#tu-van">Khám phá tất cả dự án</a></div>
@@ -149,8 +156,8 @@ footer small{display:block;margin-top:20px;opacity:.6}
 <section id="nang-luc"><div class="wrap">
 <div class="eyebrow">Năng lực sản xuất &amp; tiêu chuẩn hoàn thiện</div>
 <h2>Từ nền tảng sản xuất đến chất lượng hoàn thiện</h2>
-<p class="lead">Để một thiết kế được hiện thực hóa đúng định hướng ban đầu, năng lực sản xuất và kiểm soát chất lượng đóng vai trò quan trọng. Với nhà máy 2.600m² cùng hơn 60 nhân sự, PAD chú trọng sự đồng bộ giữa bản vẽ kỹ thuật, quy trình gia công và lắp đặt thực tế.</p>
-<div class="cap"><div><b>2.600m²</b><span>Nhà máy sản xuất</span></div><div><b>60+</b><span>Nhân sự</span></div><div><b>10 năm</b><span>Phát triển</span></div><div><b>Trọn gói</b><span>Thiết kế – Sản xuất – Thi công</span></div></div>
+<p class="lead">Để một sản phẩm được hiện thực hóa đúng định hướng ban đầu, năng lực sản xuất và kiểm soát chất lượng đóng vai trò quan trọng. Với nhà máy 2.600m² cùng hơn 60 nhân sự, PAD chú trọng sự đồng bộ giữa bản vẽ kỹ thuật, quy trình gia công và lắp đặt thực tế.</p>
+<div class="cap"><div><b>2.600m²</b><span>Nhà máy sản xuất</span></div><div><b>60+</b><span>Nhân sự</span></div><div><b>10 năm</b><span>Phát triển</span></div><div><b>Trọn gói</b><span>Sản xuất – Thi công</span></div></div>
 <h3 class="sub">Tiêu chuẩn gia công &amp; hoàn thiện</h3>
 <div class="grid g4" style="margin-top:22px">
 <div class="card"><h3>Chính xác trong từng thông số</h3><p>Đảm bảo kích thước, cấu tạo và thông số kỹ thuật theo hồ sơ triển khai.</p></div>
@@ -159,24 +166,24 @@ footer small{display:block;margin-top:20px;opacity:.6}
 <div class="card"><h3>Kiểm soát trước khi bàn giao</h3><p>Kiểm tra sản phẩm và hạng mục lắp đặt trước khi nghiệm thu, bàn giao.</p></div>
 </div>
 <h3 class="sub">Lựa chọn vật liệu</h3>
-<p class="lead" style="margin-top:12px">PAD chú trọng lựa chọn vật liệu phù hợp với đặc điểm không gian, phong cách thiết kế, công năng và ngân sách của từng công trình.</p>
+<p class="lead" style="margin-top:12px">PAD chú trọng lựa chọn vật liệu phù hợp với đặc điểm không gian, phong cách, công năng và ngân sách của từng công trình.</p>
 <div class="grid g4" style="margin-top:22px">
 <div class="card"><p>Vật liệu gỗ công nghiệp và các dòng vật liệu phủ bề mặt.</p></div>
 <div class="card"><p>Gỗ tự nhiên và vật liệu trang trí.</p></div>
 <div class="card"><p>Phụ kiện nội thất và giải pháp kết cấu.</p></div>
-<div class="card"><p>Các vật liệu hoàn thiện theo yêu cầu thiết kế.</p></div>
+<div class="card"><p>Các vật liệu hoàn thiện theo yêu cầu khách hàng.</p></div>
 </div>
 </div></section>
 
 <section id="quy-trinh" class="alt"><div class="wrap">
-<div class="eyebrow">Quy trình thiết kế &amp; thi công</div>
+<div class="eyebrow">Quy trình làm việc &amp; thi công</div>
 <h2>Rõ từng bước – chỉn chu trong từng giai đoạn</h2>
 <p class="lead">Một quy trình rõ ràng giúp khách hàng hiểu mình đang ở giai đoạn nào, cần thống nhất những gì và công trình sẽ được triển khai ra sao.</p>
 <div class="grid g4">
 <div class="card"><div class="num">01</div><h3>Tiếp nhận nhu cầu</h3><p>Lắng nghe mong muốn, phong cách, công năng, ngân sách và định hướng đầu tư.</p></div>
 <div class="card"><div class="num">02</div><h3>Khảo sát hiện trạng</h3><p>Đo đạc thực tế, đánh giá mặt bằng và ghi nhận các yếu tố kỹ thuật liên quan.</p></div>
 <div class="card"><div class="num">03</div><h3>Lên mặt bằng bố trí</h3><p>Đề xuất phương án tổ chức không gian, bố trí nội thất và tối ưu công năng.</p></div>
-<div class="card"><div class="num">04</div><h3>Thiết kế phối cảnh 3D</h3><p>Thể hiện trực quan không gian, màu sắc, vật liệu để khách hàng xem xét và thống nhất.</p></div>
+<div class="card"><div class="num">04</div><h3>Tiến hành phối cảnh 3D</h3><p>Thể hiện trực quan không gian, màu sắc, vật liệu để khách hàng xem xét và thống nhất.</p></div>
 <div class="card"><div class="num">05</div><h3>Bóc tách kỹ thuật</h3><p>Triển khai bản vẽ kỹ thuật, kích thước, cấu tạo phục vụ sản xuất và thi công.</p></div>
 <div class="card"><div class="num">06</div><h3>Báo giá chi tiết</h3><p>Xác định khối lượng, vật liệu, hạng mục và chi phí theo phạm vi đã thống nhất.</p></div>
 <div class="card"><div class="num">07</div><h3>Sản xuất – Thi công – Lắp đặt</h3><p>Gia công tại nhà máy, vận chuyển và lắp đặt tại công trình theo kế hoạch.</p></div>
@@ -190,7 +197,7 @@ footer small{display:block;margin-top:20px;opacity:.6}
 <h2>Giá trị của mỗi công trình được ghi nhận qua trải nghiệm thực tế</h2>
 <p class="lead">Với PAD, mỗi công trình không chỉ là một sản phẩm hoàn thiện mà còn là hành trình đồng hành cùng khách hàng từ ý tưởng ban đầu đến khi không gian được đưa vào sử dụng. Phản hồi của khách hàng là cơ sở để PAD tiếp tục hoàn thiện chất lượng dịch vụ qua từng dự án.</p>
 <div class="grid g3">
-<div class="card"><h3>Trải nghiệm thiết kế</h3><p>Phương án thiết kế có đáp ứng mong muốn, phong cách và nhu cầu sử dụng của khách hàng hay không?</p></div>
+<div class="card"><h3>Chất lượng sản phẩm</h3><p>Phương án có đáp ứng mong muốn, phong cách và nhu cầu sử dụng của khách hàng hay không?</p></div>
 <div class="card"><h3>Chất lượng thi công</h3><p>Công trình sau hoàn thiện có đáp ứng kỳ vọng về vật liệu, thẩm mỹ và chi tiết sản phẩm hay không?</p></div>
 <div class="card"><h3>Quá trình hợp tác</h3><p>Khách hàng đánh giá thế nào về sự phối hợp, tư vấn, tiến độ và hỗ trợ của PAD?</p></div>
 </div>
@@ -201,7 +208,7 @@ footer small{display:block;margin-top:20px;opacity:.6}
 <div>
 <div class="eyebrow">Liên hệ</div>
 <h2>Khởi đầu không gian mới cùng PAD Interior</h2>
-<p class="lead">Bạn đang có kế hoạch thiết kế, cải tạo hoặc hoàn thiện nội thất cho căn hộ, nhà phố, biệt thự hay công trình kinh doanh? Hãy chia sẻ một vài thông tin cơ bản. PAD Interior sẽ tiếp nhận nhu cầu và tư vấn phương án phù hợp với đặc điểm không gian, mục đích sử dụng và ngân sách dự kiến.</p>
+<p class="lead">Bạn đang có kế hoạch cải tạo hoặc hoàn thiện nội thất cho căn hộ, nhà phố, biệt thự hay công trình kinh doanh? Hãy chia sẻ một vài thông tin cơ bản. PAD Interior sẽ tiếp nhận nhu cầu và tư vấn phương án phù hợp với đặc điểm không gian, mục đích sử dụng và ngân sách dự kiến.</p>
 <div class="contact"><h3>PAD Interior</h3>
 <p>Kiến tạo không gian sống – chỉn chu &amp; bền vững</p>
 <p>Hotline: <a href="tel:0988011110">0988.011.110</a></p></div>
@@ -226,7 +233,7 @@ footer small{display:block;margin-top:20px;opacity:.6}
 <div class="bar"><a href="#tu-van">Nhận tư vấn</a><a href="tel:0988011110">Gọi ngay</a></div>
 <footer><div class="wrap">
 <b>PAD INTERIOR</b>
-<div class="t">DESIGN | MANUFACTURING | CONSTRUCTION</div>
+<div class="t">MANUFACTURING | CONSTRUCTION</div>
 <div>10 YEARS OF DEVELOPMENT</div>
 <p>Kiến tạo không gian sống chỉn chu, hướng đến giá trị sử dụng bền vững.</p>
 <small>© PAD Interior. All Rights Reserved</small>
@@ -300,9 +307,9 @@ var HOT='0988.011.110';
 var $=function(i){return document.getElementById(i)};
 var M=$('pcm'),Q=$('pcq'),I=$('pci'),W=$('pcw'),T=$('pct'),step=null,lead={},started=false;
 var KB={
-quy:'PAD làm việc theo 8 bước: tiếp nhận nhu cầu, khảo sát hiện trạng, lên mặt bằng bố trí, thiết kế phối cảnh 3D, bóc tách kỹ thuật, báo giá chi tiết, sản xuất – thi công – lắp đặt, và nghiệm thu – bàn giao – bảo hành.\nMỗi giai đoạn đều được thống nhất với khách hàng trước khi sang bước tiếp theo.',
+quy:'PAD làm việc theo 8 bước: tiếp nhận nhu cầu, khảo sát hiện trạng, lên mặt bằng bố trí, thực hiện phối cảnh 3D, bóc tách kỹ thuật, báo giá chi tiết, sản xuất – thi công – lắp đặt, và nghiệm thu – bàn giao – bảo hành.\nMỗi giai đoạn đều được thống nhất với khách hàng trước khi sang bước tiếp theo.',
 gia:'PAD báo giá chi tiết theo từng hạng mục, sau khi đã có mặt bằng, phối cảnh và bản vẽ kỹ thuật. Vật liệu, quy cách và phạm vi công việc được làm rõ để khách chủ động theo dõi ngân sách, và mọi thay đổi ảnh hưởng chi phí đều được trao đổi, thống nhất trước khi thực hiện.\nĐể có báo giá sát thực tế, đội ngũ cần biết loại công trình và diện tích. Bạn có thể để lại thông tin để PAD tư vấn nhé.',
-xuong:'PAD có 10 năm phát triển, nhà máy sản xuất 2.600m² và đội ngũ hơn 60 nhân sự. PAD thực hiện trọn gói từ thiết kế, sản xuất đến thi công, nên bản vẽ kỹ thuật, gia công và lắp đặt được đồng bộ.',
+xuong:'PAD có 10 năm phát triển, nhà máy sản xuất 2.600m² và đội ngũ hơn 60 nhân sự. PAD thực hiện trọn gói từ sản xuất đến thi công, nên bản vẽ kỹ thuật, gia công và lắp đặt được đồng bộ.',
 duan:'PAD thực hiện nội thất cho căn hộ, nhà phố, biệt thự, khách sạn và villa nghỉ dưỡng. Bạn kéo lên mục "Dự án" trên trang để xem, hoặc để lại thông tin để PAD gửi dự án phù hợp với nhu cầu của bạn.',
 vatlieu:'PAD lựa chọn vật liệu theo đặc điểm không gian, phong cách, công năng và ngân sách từng công trình, gồm gỗ công nghiệp và vật liệu phủ bề mặt, gỗ tự nhiên, phụ kiện và giải pháp kết cấu. Chủng loại cụ thể được làm rõ trong bước tư vấn và báo giá.',
 baohanh:'Công trình được kiểm tra trước khi nghiệm thu và bàn giao, sau đó PAD thực hiện chính sách bảo hành theo thỏa thuận. Điều khoản chi tiết sẽ được trao đổi cụ thể khi tư vấn.',
