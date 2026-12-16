@@ -111,7 +111,33 @@ footer small{display:block;margin-top:20px;opacity:.6}
 #khach-hang .card{grid-row:span 3}
 #du-an .proj{grid-row:span 3;min-height:0}
 #du-an .proj::before{content:"";min-height:150px}
-</style>
+#du-an .proj{padding:24px 22px}
+#du-an .proj h3{font-size:15px;letter-spacing:.04em;line-height:1.25;margin:0}
+#du-an .proj h3 small{display:block;font:500 10.5px var(--head);letter-spacing:.18em;color:#fff;opacity:.8;margin-top:6px}
+#du-an .proj h3::after{content:"";display:block;width:32px;height:2px;background:var(--beige);margin:14px 0 12px}
+#du-an .proj p{margin:0;font-size:14px;line-height:1.65}
+@media(max-width:1100px){#du-an .grid{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){#du-an .grid{grid-template-columns:1fr}}  
+.more{margin-top:20px;border:1.5px solid var(--beige)}
+.more summary{cursor:pointer;list-style:none;padding:15px 16px;background:var(--beige);color:#171717;font:700 14px var(--head);display:flex;align-items:center;gap:12px}
+.more summary::-webkit-details-marker{display:none}
+.more summary::before{content:"+";flex:none;width:28px;height:28px;border-radius:50%;background:var(--red);color:#fff;font:700 20px/27px var(--head);text-align:center;animation:pcpulse 1.8s infinite}
+.more[open] summary::before{content:"\2013";animation:none}
+.more summary::after{content:"";margin-left:auto;width:9px;height:9px;border-right:2px solid var(--red);border-bottom:2px solid var(--red);transform:rotate(45deg);margin-top:-4px;flex:none;transition:.2s}
+.more[open] summary::after{transform:rotate(225deg);margin-top:4px}
+@keyframes pcpulse{0%{box-shadow:0 0 0 0 rgba(109,9,9,.55)}70%{box-shadow:0 0 0 10px rgba(109,9,9,0)}100%{box-shadow:0 0 0 0 rgba(109,9,9,0)}}
+@media (prefers-reduced-motion:reduce){.more summary::before{animation:none}}
+.more .q{padding:0 16px 6px}
+.more .q b{display:block;font:600 12px var(--head);letter-spacing:.04em;margin:16px 0 8px}
+.more .q:last-child{padding-bottom:16px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts label{position:relative;display:inline-block;margin:0;font:400 13px var(--body);letter-spacing:0;text-transform:none}
+.opts input{position:absolute;opacity:0;width:0;height:0;padding:0;border:0}
+.opts span{display:block;padding:8px 14px;border:1.5px solid var(--line);border-radius:18px;cursor:pointer}
+.opts input:checked+span{background:var(--red);color:#fff;border-color:var(--red)}
+.opts input:focus-visible+span{outline:2px solid var(--red)}
+.more textarea{width:100%;min-height:80px;padding:13px 14px;font:400 15px var(--body);color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:0;resize:vertical}
+.more textarea:focus{outline:2px solid var(--red)}</style>
 </head>
 <body>
 <header><div class="wrap">
@@ -146,10 +172,10 @@ footer small{display:block;margin-top:20px;opacity:.6}
 <h2>Dấu ấn không gian – giá trị được thể hiện qua từng công trình</h2>
 <p class="lead">Mỗi công trình mang một đặc điểm riêng về kiến trúc, nhu cầu sử dụng và phong cách thẩm mỹ. PAD nghiên cứu đặc điểm từng không gian để đưa ra giải pháp phù hợp, hài hòa giữa công năng, thẩm mỹ và tính ứng dụng.</p>
 <div class="grid g4">
-<div class="proj" style="background-image:linear-gradient(180deg,rgba(23,23,23,.1),rgba(23,23,23,.88)),url('images/anh1.jpg.PNG');background-size:cover;background-position:center"><h3>CĂN HỘ | APARTMENT</h3><p>Tối ưu diện tích, tổ chức công năng khoa học và tạo sự kết nối hài hòa giữa các khu vực sinh hoạt.</p></div>
-<div class="proj" style="background-image:linear-gradient(180deg,rgba(23,23,23,.1),rgba(23,23,23,.88)),url('images/anh2.jpg.JPG');background-size:cover;background-position:center"><h3>NHÀ PHỐ | TOWNHOUSE</h3><p>Khai thác hiệu quả diện tích, giải quyết bài toán bố trí không gian và đảm bảo tính thống nhất tổng thể.</p></div>
-<div class="proj" style="background-image:linear-gradient(180deg,rgba(23,23,23,.1),rgba(23,23,23,.88)),url('images/anh3.jpg.JPG');background-size:cover;background-position:center"><h3>BIỆT THỰ | VILLA</h3><p>Chú trọng tỷ lệ không gian, sự đồng bộ về vật liệu, nội thất, chi tiết hoàn thiện.</p></div>
-<div class="proj" style="background-image:linear-gradient(180deg,rgba(23,23,23,.1),rgba(23,23,23,.88)),url('images/anh4.jpg.JPG');background-size:cover;background-position:center"><h3>KHÁCH SẠN &amp; VILLA NGHỈ DƯỠNG</h3><p>Kiến tạo không gian lưu trú thẩm mỹ, chú trọng trải nghiệm khách hàng và định hướng vận hành.</p></div>
+<div class="proj" style="background-image:linear-gradient(180deg,rgba(23,23,23,.1),rgba(23,23,23,.88)),url('images/anh1.jpg.PNG');background-size:cover;background-position:center"><h3>CĂN HỘ<small>APARTMENT</small></h3><p>Tối ưu diện tích, tổ chức công năng khoa học và tạo sự kết nối hài hòa giữa các khu vực sinh hoạt.</p></div>
+<div class="proj" style="background-image:linear-gradient(180deg,rgba(23,23,23,.1),rgba(23,23,23,.88)),url('images/anh2.jpg.JPG');background-size:cover;background-position:center"><h3>NHÀ PHỐ<small>TOWNHOUSE</small></h3><p>Khai thác hiệu quả diện tích, giải quyết bài toán bố trí không gian và đảm bảo tính thống nhất tổng thể.</p></div>
+<div class="proj" style="background-image:linear-gradient(180deg,rgba(23,23,23,.1),rgba(23,23,23,.88)),url('images/anh3.jpg.JPG');background-size:cover;background-position:center"><h3>BIỆT THỰ<small>VILLA</small></h3><p>Chú trọng tỷ lệ không gian, sự đồng bộ về vật liệu, nội thất, chi tiết hoàn thiện.</p></div>
+<div class="proj" style="background-image:linear-gradient(180deg,rgba(23,23,23,.1),rgba(23,23,23,.88)),url('images/anh4.jpg.JPG');background-size:cover;background-position:center"><h3>KHÁCH SẠN &amp; VILLA<small>NGHỈ DƯỠNG</small></h3><p>Kiến tạo không gian lưu trú thẩm mỹ, chú trọng trải nghiệm khách hàng và định hướng vận hành.</p></div>
 </div>
 <div class="center"><a class="btn out" href="#tu-van">Khám phá tất cả dự án</a></div>
 </div></section>
@@ -158,7 +184,7 @@ footer small{display:block;margin-top:20px;opacity:.6}
 <div class="eyebrow">Năng lực sản xuất &amp; tiêu chuẩn hoàn thiện</div>
 <h2>Từ nền tảng sản xuất đến chất lượng hoàn thiện</h2>
 <p class="lead">Để một sản phẩm được hiện thực hóa đúng định hướng ban đầu, năng lực sản xuất và kiểm soát chất lượng đóng vai trò quan trọng. Với nhà máy 2.600m² cùng hơn 60 nhân sự, PAD chú trọng sự đồng bộ giữa bản vẽ kỹ thuật, quy trình gia công và lắp đặt thực tế.</p>
-<div class="cap"><div><b>2.600m²</b><span>Nhà máy sản xuất</span></div><div><b>60+</b><span>Nhân sự</span></div><div><b>10 năm</b><span>Phát triển</span></div><div><b>Trọn gói</b><span>Sản xuất – Thi công</span></div></div>
+<div class="cap"><div><b>2.600m²</b><span>Nhà máy sản xuất</span></div><div><b>60+</b><span>Nhân sự</span></div><div><b>10 năm</b><span>Phát triển</span></div><div><b>Sản xuất</b><span>Và lắp đặt tại công trình</span></div></div>
 <h3 class="sub">Tiêu chuẩn gia công &amp; hoàn thiện</h3>
 <div class="grid g4" style="margin-top:22px">
 <div class="card"><h3>Chính xác trong từng thông số</h3><p>Đảm bảo kích thước, cấu tạo và thông số kỹ thuật theo hồ sơ triển khai.</p></div>
@@ -182,7 +208,7 @@ footer small{display:block;margin-top:20px;opacity:.6}
 <p class="lead">Một quy trình rõ ràng giúp khách hàng hiểu mình đang ở giai đoạn nào, cần thống nhất những gì và công trình sẽ được triển khai ra sao.</p>
 <div class="grid g4">
 <div class="card"><div class="num">01</div><h3>Tiếp nhận nhu cầu</h3><p>Lắng nghe mong muốn, phong cách, công năng, ngân sách và định hướng đầu tư.</p></div>
-<div class="card"><div class="num">02</div><h3>Khảo sát hiện trạng</h3><p>Đo đạc thực tế, đánh giá mặt bằng và ghi nhận các yếu tố kỹ thuật liên quan.</p></div>
+<div class="card"><div class="num">02</div><h3>Trao đổi quy trình và chi phí</h3><p>Giải thích các bước làm việc, thông tin chi phí và báo giá.</p></div>
 <div class="card"><div class="num">03</div><h3>Lên mặt bằng bố trí</h3><p>Đề xuất phương án tổ chức không gian, bố trí nội thất và tối ưu công năng.</p></div>
 <div class="card"><div class="num">04</div><h3>Tiến hành phối cảnh 3D</h3><p>Thể hiện trực quan không gian, màu sắc, vật liệu để khách hàng xem xét và thống nhất.</p></div>
 <div class="card"><div class="num">05</div><h3>Bóc tách kỹ thuật</h3><p>Triển khai bản vẽ kỹ thuật, kích thước, cấu tạo phục vụ sản xuất và thi công.</p></div>
@@ -221,10 +247,20 @@ footer small{display:block;margin-top:20px;opacity:.6}
 <label for="p">Số điện thoại</label><input id="p" type="tel" autocomplete="tel" placeholder="Nhập số điện thoại liên hệ">
 <label for="t">Loại hình công trình</label><select id="t"><option>Căn hộ</option><option>Nhà phố</option><option>Biệt thự</option><option>Khách sạn / Villa</option><option>Công trình khác</option></select>
 <label for="a">Diện tích dự kiến</label><input id="a" placeholder="Ví dụ: 80m², 120m², 200m²...">
+<details class="more">
+<summary><span>Cho PAD biết thêm về công trình</span></summary>
+<div class="q"><b>Công trình ở đâu?</b><input id="x1" placeholder="Ví dụ: quận Hải Châu, Đà Nẵng"></div>
+<div class="q"><b>Công trình đang ở giai đoạn nào?</b><div class="opts"><label><input type="radio" name="tt" value="Chưa bắt đầu"><span>Chưa bắt đầu</span></label><label><input type="radio" name="tt" value="Đang xây phần thô"><span>Đang xây phần thô</span></label><label><input type="radio" name="tt" value="Sắp nhận nhà"><span>Sắp nhận nhà</span></label><label><input type="radio" name="tt" value="Đang ở, muốn cải tạo"><span>Đang ở, muốn cải tạo</span></label></div></div>
+<div class="q"><b>Bạn đã có bản vẽ chưa?</b><div class="opts"><label><input type="radio" name="bv" value="Đã có bản vẽ"><span>Đã có bản vẽ</span></label><label><input type="radio" name="bv" value="Mới có ý tưởng"><span>Mới có ý tưởng</span></label><label><input type="radio" name="bv" value="Chưa có gì"><span>Chưa có gì</span></label></div></div>
+<div class="q"><b>Bạn muốn làm những khu vực nào?</b><div class="opts"><label><input type="checkbox" name="hm" value="Phòng khách"><span>Phòng khách</span></label><label><input type="checkbox" name="hm" value="Bếp"><span>Bếp</span></label><label><input type="checkbox" name="hm" value="Phòng ngủ"><span>Phòng ngủ</span></label><label><input type="checkbox" name="hm" value="Phòng làm việc"><span>Phòng làm việc</span></label><label><input type="checkbox" name="hm" value="Làm toàn bộ"><span>Làm toàn bộ</span></label><label><input type="checkbox" name="hm" value="Khác"><span>Khác</span></label></div></div>
+<div class="q"><b>Bạn muốn xong trong bao lâu?</b><div class="opts"><label><input type="radio" name="tg" value="Trong 1 tháng"><span>Trong 1 tháng</span></label><label><input type="radio" name="tg" value="1-3 tháng"><span>1 – 3 tháng</span></label><label><input type="radio" name="tg" value="Trên 3 tháng"><span>Trên 3 tháng</span></label><label><input type="radio" name="tg" value="Chưa biết"><span>Chưa biết</span></label></div></div>
+<div class="q"><b>Ngân sách bạn dự định là bao nhiêu?</b><div class="opts"><label><input type="radio" name="ns" value="Dưới 200 triệu"><span>Dưới 200 triệu</span></label><label><input type="radio" name="ns" value="200-500 triệu"><span>200 – 500 triệu</span></label><label><input type="radio" name="ns" value="500 triệu - 1 tỷ"><span>500 triệu – 1 tỷ</span></label><label><input type="radio" name="ns" value="Trên 1 tỷ"><span>Trên 1 tỷ</span></label><label><input type="radio" name="ns" value="Chưa biết"><span>Chưa biết</span></label></div></div>
+<div class="q"><b>Bạn có điều gì cần PAD lưu ý không?</b><textarea id="x2" placeholder="Ví dụ: cần xong trước Tết, nhà có trẻ nhỏ, thích gỗ màu sáng..."></textarea></div>
+</details>
 <input id="hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
 <button class="btn" id="go" type="button">Gửi thông tin tư vấn</button>
 <a class="btn out" href="tel:0988011110">Hoặc gọi ngay 0988.011.110</a>
-<p class="small">Chỉ mất khoảng 30 giây. Thông tin của bạn được sử dụng để PAD Interior liên hệ và tư vấn về nhu cầu dự án.</p>
+<p class="small">Thông tin của bạn được sử dụng để PAD Interior liên hệ và tư vấn về nhu cầu dự án.</p>
 <div id="msg" role="status"></div>
 </div>
 </div>
@@ -247,6 +283,7 @@ var ENDPOINT='https://script.google.com/macros/s/AKfycbyIZ8tykxJC8EH89hq6o2x3PPC
 var msg=document.getElementById('msg'),btn=document.getElementById('go');
 function say(t,ok){msg.textContent=t;msg.style.color=ok?'#2e7d32':'#b3261e'}
 function fallback(){msg.style.color='#b3261e';msg.innerHTML='Chưa gửi được thông tin. Vui lòng <a href="https://zalo.me/0988011110" style="color:inherit;font-weight:700">nhắn Zalo</a> hoặc <a href="tel:0988011110" style="color:inherit;font-weight:700">gọi 0988.011.110</a> để PAD hỗ trợ ngay.'}
+function ex(){var v=function(i){return document.getElementById(i).value.trim()};var r=function(k){var e=document.querySelector('input[name="'+k+'"]:checked');return e?e.value:''};var c=[].slice.call(document.querySelectorAll('input[name="hm"]:checked')).map(function(e){return e.value}).join(', ');return {loc:v('x1'),stage:r('tt'),plan:r('bv'),items:c,time:r('tg'),budget:r('ns'),contact:'',note:v('x2')}}
 btn.addEventListener('click',async function(){
 var g=function(i){return document.getElementById(i).value.trim()};
 var n=g('n'),p=g('p'),t=g('t'),a=g('a');
@@ -256,7 +293,7 @@ btn.disabled=true;say('Đang gửi...',true);
 if(ENDPOINT.indexOf('http')!==0){btn.disabled=false;fallback();return}
 try{
 await fetch(ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},
-body:JSON.stringify({name:n,phone:p,type:t,area:a,hp:g('hp'),page:location.href,ref:document.referrer})});
+body:JSON.stringify({name:n,phone:p,type:t,area:a,more:ex(),hp:g('hp'),page:location.href,ref:document.referrer})});
 say('Cảm ơn '+n+'! PAD Interior đã nhận thông tin và sẽ liên hệ với bạn trong thời gian sớm nhất.',true);
 ['n','p','a'].forEach(function(i){document.getElementById(i).value=''});
 btn.textContent='Đã gửi thông tin';
@@ -308,9 +345,9 @@ var HOT='0988.011.110';
 var $=function(i){return document.getElementById(i)};
 var M=$('pcm'),Q=$('pcq'),I=$('pci'),W=$('pcw'),T=$('pct'),step=null,lead={},started=false;
 var KB={
-quy:'PAD làm việc theo 8 bước: tiếp nhận nhu cầu, khảo sát hiện trạng, lên mặt bằng bố trí, thực hiện phối cảnh 3D, bóc tách kỹ thuật, báo giá chi tiết, sản xuất – thi công – lắp đặt, và nghiệm thu – bàn giao – bảo hành.\nMỗi giai đoạn đều được thống nhất với khách hàng trước khi sang bước tiếp theo.',
+quy:'PAD làm việc theo 8 bước: tiếp nhận nhu cầu, trao đổi quy trình và chi phí, lên mặt bằng bố trí, thực hiện phối cảnh 3D, bóc tách kỹ thuật, báo giá chi tiết, sản xuất – thi công – lắp đặt, và nghiệm thu – bàn giao – bảo hành.\nMỗi giai đoạn đều được thống nhất với khách hàng trước khi sang bước tiếp theo.',
 gia:'PAD báo giá chi tiết theo từng hạng mục, sau khi đã có mặt bằng, phối cảnh và bản vẽ kỹ thuật. Vật liệu, quy cách và phạm vi công việc được làm rõ để khách chủ động theo dõi ngân sách, và mọi thay đổi ảnh hưởng chi phí đều được trao đổi, thống nhất trước khi thực hiện.\nĐể có báo giá sát thực tế, đội ngũ cần biết loại công trình và diện tích. Bạn có thể để lại thông tin để PAD tư vấn nhé.',
-xuong:'PAD có 10 năm phát triển, nhà máy sản xuất 2.600m² và đội ngũ hơn 60 nhân sự. PAD thực hiện trọn gói từ sản xuất đến thi công, nên bản vẽ kỹ thuật, gia công và lắp đặt được đồng bộ.',
+xuong:'PAD có 10 năm phát triển, nhà máy sản xuất 2.600m² và đội ngũ hơn 60 nhân sự. PAD thực hiện toàn bộ từ sản xuất đến thi công, nên bản vẽ kỹ thuật, gia công và lắp đặt được đồng bộ.',
 duan:'PAD thực hiện nội thất cho căn hộ, nhà phố, biệt thự, khách sạn và villa nghỉ dưỡng. Bạn kéo lên mục "Dự án" trên trang để xem, hoặc để lại thông tin để PAD gửi dự án phù hợp với nhu cầu của bạn.',
 vatlieu:'PAD lựa chọn vật liệu theo đặc điểm không gian, phong cách, công năng và ngân sách từng công trình, gồm gỗ công nghiệp và vật liệu phủ bề mặt, gỗ tự nhiên, phụ kiện và giải pháp kết cấu. Chủng loại cụ thể được làm rõ trong bước tư vấn và báo giá.',
 baohanh:'Công trình được kiểm tra trước khi nghiệm thu và bàn giao, sau đó PAD thực hiện chính sách bảo hành theo thỏa thuận. Điều khoản chi tiết sẽ được trao đổi cụ thể khi tư vấn.',
