@@ -39,15 +39,21 @@ h2{font-weight:700;font-size:clamp(22px,3vw,32px);line-height:1.25;margin-bottom
 .pic{overflow:hidden;background:var(--bg2);width:100%;height:100%}
 .pic img{width:100%;height:100%;object-fit:cover;display:block}
 .ph{display:flex;align-items:flex-end;width:100%;height:100%;padding:14px;color:#fff;font:600 12px var(--head);letter-spacing:.1em;text-transform:uppercase}
-/* 1. Đầu trang chia đôi, thẻ số liệu nổi */
-.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:64px;align-items:center}
-.hero-img{position:relative;aspect-ratio:4/5}
-.statcard{position:absolute;left:-72px;bottom:40px;background:var(--bg);box-shadow:0 18px 44px rgba(0,0,0,.2);display:flex}
+/* 1. Ảnh đầu trang phủ kín */
+.hero{position:relative;isolation:isolate;overflow:hidden;padding:0;min-height:calc(100vh - 64px);display:flex;align-items:flex-end;color:#fff}
+.hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;z-index:-1}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(0,0,0,.75),rgba(0,0,0,.45) 60%,rgba(0,0,0,.2))}
+.hero-content{width:100%;padding-top:72px;padding-bottom:48px}
+.hero h1{max-width:720px}
+.hero .eyebrow{color:var(--beige)}
+.hero .lead{color:#f1e9dd}
+.hero .btn.o{color:#fff;border-color:var(--beige)}
+.statcard{display:inline-flex;margin-top:36px;background:var(--bg);color:var(--text);box-shadow:0 18px 44px rgba(0,0,0,.2)}
 .statcard div{padding:20px 26px;text-align:center;border-left:1px solid var(--line)}
 .statcard div:first-child{border-left:0}
 .statcard b{display:block;font:800 26px var(--head);color:var(--red)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .statcard b{color:var(--beige)}}
-.statcard span{font-size:12.5px;color:var(--muted);white-space:nowrap}
+.statcard span{font-size:12.5px;color:var(--muted)}
 /* 2. Năng lực: tiêu đề + ảnh bên trái, danh sách bên phải */
 .split{display:grid;grid-template-columns:5fr 6fr;gap:72px;align-items:start}
 .sticky{position:sticky;top:96px}
@@ -97,11 +103,9 @@ footer b{display:block;font:800 17px var(--head);letter-spacing:.2em;color:#fff}
 footer .t{font:500 12px var(--head);letter-spacing:.24em;color:var(--beige);margin:8px 0}
 @media(max-width:900px){
 section{padding:60px 0}
-.hero-grid,.split,.dark-split,.fgrid{grid-template-columns:1fr;gap:36px}
-.hero-img{aspect-ratio:4/3}
-.statcard{position:relative;left:auto;bottom:auto;margin:-34px 14px 0}
-.statcard div{flex:1;padding:16px 8px}
-.sticky{position:static}
+.split,.dark-split,.fgrid{grid-template-columns:1fr;gap:36px}
+.statcard{display:flex;margin-top:28px}
+.statcard div{flex:1;padding:16px 8px}.sticky{position:static}
 .mosaic{grid-template-columns:1fr 1fr;grid-template-rows:auto}
 .mosaic figure{aspect-ratio:4/5}
 .mosaic figure:nth-child(1){grid-row:auto;grid-column:1/3;aspect-ratio:4/3}
@@ -114,16 +118,16 @@ section{padding:60px 0}
 <body>
 <header><div class="wrap"><a class="logo" href="/"><img src="images/PAD-Logo.png" alt="PAD Interior" style="height:70px;width:auto;display:block"></a><nav><a href="/#giai-phap">Giải pháp</a><a href="/#du-an">Dự án</a><a href="/#nang-luc">Năng lực</a><a href="/#quy-trinh">Quy trình</a><a href="ve-pad.html" class="on" aria-current="page">Về PAD</a><a class="tel" href="/#tu-van">Nhận tư vấn</a></nav></div></header>
 <main>
-<section><div class="wrap hero-grid">
-<div>
+<section class="hero">
+<img class="hero-bg" src="images/anhgt1.png" alt="Ảnh công trình">
+<div class="wrap hero-content">
 <div class="eyebrow">Về PAD Interior</div>
 <h1>Dấu ấn 10 năm trong ngành nội thất</h1>
 <p class="lead">PAD Interior sản xuất và thi công nội thất gỗ tại miền Trung, cho căn hộ, nhà phố, biệt thự, khách sạn và công trình nghỉ dưỡng. Với 10 năm kinh nghiệm, PAD đã từng bước đầu tư máy móc, xây dựng nhà máy và đội ngũ có chuyên môn cao.</p>
 <p style="margin:26px 0 0"><a class="btn" href="/#tu-van">Nhận tư vấn</a><a class="btn o" href="/#du-an">Xem dự án</a></p>
+<div class="statcard"><div><b>10</b><span>năm kinh nghiệm</span></div><div><b>2.600m²</b><span>nhà máy</span></div><div><b>60+</b><span>nhân sự</span></div></div>
 </div>
-<div class="hero-img"><div class="pic"><img src="images/anh7.jpg.jpg" alt="Ảnh công trình" loading="lazy"></div>
-<div class="statcard"><div><b>10</b><span>năm kinh nghiệm</span></div><div><b>2.600m²</b><span>nhà máy</span></div><div><b>60+</b><span>nhân sự</span></div></div></div>
-</div></section>
+</section>
 
 <section class="alt"><div class="wrap split">
 <div class="sticky">
