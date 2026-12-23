@@ -3,8 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>PAD Interior – Xem thử trang Dự án</title>
-<meta name="claude:search" content="Bản xem thử trang Dự án của PAD Interior, xưởng nội thất gỗ, theo phong cách tạp chí sang trọng. Tiêu đề chữ có chân mảnh, ảnh lớn xen kẽ trái phải với khung chữ đè lên ảnh, thư viện ảnh xếp so le nhiều tỉ lệ, cửa sổ xem ảnh toàn màn hình tối. Thông tin chưa có thì tự ẩn. Ảnh là khối màu giữ chỗ.">
+<title>PAD Interior – Dự án</title>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,600;1,300&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Montserrat:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--red:#6D0909;--beige:#DACBB6;--bg:#FBF8F3;--bg2:#F1EADF;--text:#1d1816;--muted:#6b635b;--line:#e2d9cb;--serif:'Cormorant Garamond','Times New Roman',serif;--head:'Montserrat',Arial,sans-serif;--body:'Be Vietnam Pro',Inter,Arial,sans-serif;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -107,11 +106,20 @@ dt{color:var(--beige);font:500 10.5px var(--head);letter-spacing:.22em;text-tran
 .cta{padding:80px 24px}
 }
 @media(max-width:520px){.lib{column-count:1}}
+@media(max-width:820px){
+header .wrap{flex-wrap:wrap;height:auto;padding-top:6px}
+header nav{width:100%;justify-content:space-between;gap:8px;overflow-x:auto;padding:6px 0 10px;white-space:nowrap}
+header nav a:not(.tel){display:block;font-size:11px;letter-spacing:.02em}
+header nav a.tel{display:none}
+header .logo img{height:52px!important}
+html{scroll-padding-top:110px}
+}
+.bar{display:none}
+@media(max-width:700px){.bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--red);padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));gap:10px}.bar a{flex:1;text-align:center;text-decoration:none;font:700 12px var(--head);letter-spacing:.08em;text-transform:uppercase;padding:13px 6px;color:#fff;border:1.5px solid var(--beige)}footer{padding-bottom:110px}}
 </style>
 </head>
 <body>
-<header><div class="wrap"><a class="logo" href="index.html">PAD <span>INTERIOR</span></a><nav><a href="#">Giải pháp</a><a href="#" class="on" aria-current="page">Dự án</a><a href="#">Năng lực</a><a href="#">Quy trình</a><a href="#">Về PAD</a><a class="tel" href="#">Nhận tư vấn</a></nav></div></header>
-<div class="demo">BẢN XEM THỬ: tên dự án và ảnh chỉ là chỗ giữ chỗ. Thông tin nào chưa có thì tự ẩn (dự án thứ 2 và thứ 3)</div>
+<header><div class="wrap"><a class="logo" href="index.html"><img src="images/PAD-Logo.png" alt="PAD Interior" style="height:70px;width:auto;display:block"></a><nav><a href="index.html#giai-phap">Giải pháp</a><a href="du-an.html" class="on" aria-current="page">Dự án</a><a href="index.html#nang-luc">Năng lực</a><a href="index.html#quy-trinh">Quy trình</a><a href="ve-pad.html">Về PAD</a><a class="tel" href="index.html#tu-van">Nhận tư vấn</a></nav></div></header>
 <main>
 <div class="wrap">
 <div class="intro"><div><div class="eyebrow">Dự án</div><h1>Công trình <em>PAD</em> đã thực hiện</h1></div><p>Mỗi công trình là một câu chuyện riêng về không gian và chất liệu gỗ. Chọn loại công trình để xem, rồi bấm vào từng dự án để xem thêm ảnh.</p></div>
@@ -119,9 +127,10 @@ dt{color:var(--beige);font:500 10.5px var(--head);letter-spacing:.22em;text-tran
 </div>
 <section class="sec" id="fs"><div class="wrap"><div class="sh"><h2>Dự án <em>nổi bật</em></h2><p>Những công trình PAD muốn giới thiệu kỹ hơn.</p></div><div id="feat"></div></div></section>
 <section class="sec" id="ls"><div class="wrap"><div class="sh"><h2>Thư viện <em>công trình</em></h2><p>Các công trình khác PAD đã thực hiện.</p></div><div class="lib" id="lib"></div></div></section>
-<div class="cta"><h2>Bạn đang tìm một không gian <em>như thế này</em>?</h2><p>Hãy chia sẻ công trình của bạn, PAD sẽ lắng nghe và trao đổi cùng bạn.</p><a href="#">Nhận tư vấn</a></div>
+<div class="cta"><h2>Bạn đang tìm một không gian <em>như thế này</em>?</h2><p>Hãy chia sẻ công trình của bạn, PAD sẽ lắng nghe và trao đổi cùng bạn.</p><a href="index.html#tu-van">Nhận tư vấn</a></div>
 </main>
 <footer><div class="wrap"><b>PAD INTERIOR</b>MANUFACTURING | CONSTRUCTION</div></footer>
+<div class="bar"><a href="index.html#tu-van">Nhận tư vấn</a><a href="tel:0988011110">Gọi ngay</a></div>
 <div id="md" role="dialog" aria-modal="true" aria-label="Chi tiết dự án"><button class="x" id="cl" aria-label="Đóng">×</button><div class="pan" id="pc"></div></div>
 <script>
 var C=['#a58c6e,#3a2a20','#8a2a1c,#2b1a14','#c2a584,#5a4030','#4a3426,#8a2a1c','#6e5844,#d9c5a8','#2b1a14,#a8876a'];
@@ -157,7 +166,7 @@ var cap=el('div','cap');var left=el('div');left.appendChild(el('span','tag',p.t)
 var rows=[['Khu vực',p.l],['Năm',p.y],['Diện tích',p.a],['PAD thực hiện',p.h]].filter(function(r){return r[1]});
 if(rows.length){var dl=el('dl');rows.forEach(function(r){dl.appendChild(el('dt','',r[0]));dl.appendChild(el('dd','',r[1]))});cap.appendChild(dl)}h.appendChild(cap);
 var th=el('div','th');for(var k=0;k<p.k;k++){(function(k){var b=el('button',k===cK?'on':'');var s=el('span','ph');s.style.background=bg(cI,k);b.appendChild(s);b.setAttribute('aria-label','Ảnh '+(k+1));b.onclick=function(){cK=k;render()};th.appendChild(b)})(k)}h.appendChild(th);
-var a=el('a','lb-cta','Nhận tư vấn công trình tương tự');a.href='#';h.appendChild(a)}
+var a=el('a','lb-cta','Nhận tư vấn công trình tương tự');a.href='index.html#tu-van';h.appendChild(a)}
 function go(d){var p=P[cI];cK=(cK+d+p.k)%p.k;render()}
 function close(){document.getElementById('md').classList.remove('on');document.body.style.overflow=''}
 document.getElementById('cl').onclick=close;
