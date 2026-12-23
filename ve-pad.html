@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Về PAD Interior – Sản xuất và thi công nội thất gỗ</title>
-<meta name="description" content="PAD Interior sản xuất và thi công nội thất gỗ tại miền Trung. 10 năm kinh nghiệm, nhà máy 2.600m², hơn 60 nhân sự.">
+<meta name="description" content="PAD Interior sản xuất và thi công nội thất gỗ tại miền Trung. 10 năm kinh nghiệm, nhà máy 2.600m², <span class="nhan">hơn 60 nhân sự</span>.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Về PAD Interior – Sản xuất và thi công nội thất gỗ">
 <meta property="og:description" content="10 năm kinh nghiệm, nhà máy 2.600m², hơn 60 nhân sự.">
@@ -121,19 +121,31 @@ section{padding:60px 0}
 .strip{grid-template-columns:1fr}
 }
 </style>
-<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="site.css"><style>
+h1,h2{font-variant-numeric:lining-nums}
+.nhan{font-weight:600;color:var(--red)}
+.hero .nhan,.dark .nhan,.cta .nhan{color:var(--beige)}
+@media (prefers-color-scheme:dark){.nhan{color:var(--beige)}}
+.cta{background:var(--grad)}
+@media(max-width:900px){
+header .wrap{flex-wrap:wrap;height:auto;padding-top:6px}
+header nav{width:100%;justify-content:space-between;gap:8px;overflow-x:auto;padding:6px 0 10px;white-space:nowrap}
+header nav a:not(.tel){display:block;font-size:11px;letter-spacing:.02em}
+header nav a.tel{display:none}
+}
+</style>
 </head>
 <body>
-<header><div class="wrap"><a class="logo" href="/"><img src="images/PAD-Logo.png" alt="PAD Interior" style="height:70px;width:auto;display:block"></a><nav><a href="/#giai-phap">Giải pháp</a><a href="/#du-an">Dự án</a><a href="/#nang-luc">Năng lực</a><a href="/#quy-trinh">Quy trình</a><a href="ve-pad.html" class="on" aria-current="page">Về PAD</a><a class="tel" href="/#tu-van">Nhận tư vấn</a></nav></div></header>
+<header><div class="wrap"><a class="logo" href="/"><img src="images/PAD-Logo.png" alt="PAD Interior" style="height:70px;width:auto;display:block"></a><nav><a href="/#giai-phap">Giải pháp</a><a href="du-an.html">Dự án</a><a href="/#nang-luc">Năng lực</a><a href="/#quy-trinh">Quy trình</a><a href="ve-pad.html" class="on" aria-current="page">Về PAD</a><a class="tel" href="/#tu-van">Nhận tư vấn</a></nav></div></header>
 <main>
 <section class="hero">
 <img class="hero-bg" src="images/anhgt1.png" alt="Ảnh công trình">
 <div class="wrap hero-content">
 <div class="hero-text">
 <div class="eyebrow">Về PAD Interior</div>
-<h1>Dấu ấn 10 năm trong ngành nội thất</h1>
+<h1>Dấu ấn <span class="nhan">10 năm</span> trong <span class="nhan">ngành nội thất</span></h1>
 <p class="lead">PAD Interior sản xuất và thi công nội thất gỗ tại miền Trung, cho căn hộ, nhà phố, biệt thự, khách sạn và công trình nghỉ dưỡng. Với 10 năm kinh nghiệm, PAD đã từng bước đầu tư máy móc, xây dựng nhà máy và đội ngũ có chuyên môn cao.</p>
-<p style="margin:26px 0 0"><a class="btn" href="/#tu-van">Nhận tư vấn</a><a class="btn o" href="/#du-an">Xem dự án</a></p>
+<p style="margin:26px 0 0"><a class="btn" href="/#tu-van">Nhận tư vấn</a><a class="btn o" href="du-an.html">Xem dự án</a></p>
 </div>
 <div class="stats"><div class="st"><b>10</b><span>năm kinh nghiệm</span></div><div class="st"><b>2.600<small>m²</small></b><span>diện tích nhà máy</span></div><div class="st"><b>60+</b><span>nhân sự</span></div></div>
 </div>
@@ -142,7 +154,7 @@ section{padding:60px 0}
 <section class="alt"><div class="wrap split">
 <div class="sticky">
 <div class="eyebrow">Năng lực của PAD</div>
-<h2>Chủ động trong sản xuất, linh hoạt trong thi công</h2>
+<h2><span class="nhan">Chủ động trong sản xuất</span>, linh hoạt trong thi công</h2>
 <p class="lead">Mỗi công trình có yêu cầu riêng về phong cách, vật liệu và cách bố trí. PAD sản xuất tại nhà máy và có đội thi công riêng, nên từ gia công đến lắp đặt đều thống nhất.</p>
 <div class="pic"><img src="images/anh4.jpg.JPG" alt="Ảnh công trình" loading="lazy"></div>
 </div>
@@ -158,14 +170,14 @@ section{padding:60px 0}
 <figure><div class="pic"><img src="images/anh1.jpg.PNG" alt="Căn hộ" loading="lazy"></div><span class="tag">Căn hộ</span></figure>
 <figure><div class="pic"><img src="images/anh2.jpg.JPG" alt="Nhà phố" loading="lazy"></div><span class="tag">Nhà phố</span></figure>
 <figure><div class="pic"><img src="images/anh3.jpg.JPG" alt="Biệt thự" loading="lazy"></div><span class="tag">Biệt thự</span></figure>
-<div class="tile"><b>Một số công trình PAD đã thực hiện</b><a href="/#du-an">Xem tất cả dự án →</a></div>
+<div class="tile"><b>Một số công trình PAD đã thực hiện</b><a href="du-an.html">Xem tất cả dự án →</a></div>
 </div>
 </div></section>
 
 <section class="dark" style="margin-top:84px"><div class="wrap dark-split">
 <div>
 <div class="eyebrow">Cách PAD làm việc</div>
-<h2>Rõ ràng trong từng thỏa thuận, chỉn chu trong từng hạng mục</h2>
+<h2><span class="nhan">Rõ ràng trong từng thỏa thuận</span>, chỉn chu trong từng hạng mục</h2>
 <p class="lead">Chất lượng của một công trình nằm ở sản phẩm hoàn thiện và cả sự rõ ràng trong suốt quá trình hợp tác, từ thông tin ban đầu, vật liệu đến tiến độ và bàn giao.</p>
 </div>
 <div class="items">
@@ -179,7 +191,7 @@ section{padding:60px 0}
 <section class="quote-sec"><div class="wrap">
 <div class="qm">“</div>
 <div class="eyebrow">Câu chuyện của PAD</div>
-<p>Mỗi chặng đường phát triển đều bắt đầu từ những lựa chọn và định hướng riêng. Với PAD, 10 năm trong ngành nội thất là hành trình tích lũy kinh nghiệm, hoàn thiện năng lực sản xuất và từng bước xây dựng đội ngũ gắn bó với nghề.</p>
+<p>Mỗi chặng đường phát triển đều bắt đầu từ những lựa chọn và định hướng riêng. Với PAD, <span class="nhan">10 năm trong ngành nội thất</span> là hành trình tích lũy kinh nghiệm, hoàn thiện năng lực sản xuất và từng bước xây dựng đội ngũ gắn bó với nghề.</p>
 <div class="sign">PAD Interior</div>
 </div></section>
 
@@ -201,7 +213,7 @@ section{padding:60px 0}
 -->
 </div></section>
 
-<div class="cta"><div class="wrap"><div class="eyebrow">Liên hệ</div><h2>Cùng PAD hiện thực hóa không gian bạn mong muốn</h2><p>Mỗi không gian đều có câu chuyện và nhu cầu riêng. Nếu bạn cần một đơn vị sản xuất và thi công nội thất, PAD sẵn sàng lắng nghe và cùng bạn tìm hướng làm phù hợp cho công trình.</p><a class="btn" href="/#tu-van">Nhận tư vấn</a><a class="btn o" href="tel:0988011110">Hotline: 0988.011.110</a></div></div>
+<div class="cta"><div class="wrap"><div class="eyebrow">Liên hệ</div><h2>Cùng PAD hiện thực hóa <span class="nhan">không gian bạn mong muốn</span></h2><p>Mỗi không gian đều có câu chuyện và nhu cầu riêng. Nếu bạn cần một đơn vị sản xuất và thi công nội thất, PAD sẵn sàng lắng nghe và cùng bạn tìm hướng làm phù hợp cho công trình.</p><a class="btn" href="/#tu-van">Nhận tư vấn</a><a class="btn o" href="tel:0988011110">Hotline: 0988.011.110</a></div></div>
 </main>
 <footer><div class="wrap"><b>PAD INTERIOR</b><div class="t">MANUFACTURING | CONSTRUCTION</div><div>10 YEARS OF DEVELOPMENT</div></div></footer>
 </body>
