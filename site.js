@@ -65,5 +65,8 @@
     document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)});
     window.addEventListener('resize',function(){if(window.innerWidth>900)set(false)});
   }
+  /* Gọi chatbot cho mọi trang */
+  var cb=document.createElement('script');cb.src='/chat.js';document.head.appendChild(cb);
+
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
 })();
