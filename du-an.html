@@ -64,7 +64,7 @@ img.ph{object-fit:cover}
 .tile i small{display:block;font:500 10px var(--head);letter-spacing:.26em;text-transform:uppercase;font-style:normal;color:var(--beige);margin-top:6px}
 @media(hover:hover){.tile i{opacity:0;transform:translateY(10px);transition:all .6s cubic-bezier(.2,.7,.2,1)}.tile:hover i{opacity:1;transform:none}}
 .cta{margin-top:90px;background:var(--grad);color:#fff;text-align:center;padding:110px 24px}
-.cta h2{max-width:780px;margin:0 auto 14px;color:#fff}
+.cta h2{max-width:1000px;margin:0 auto 14px;color:#fff;font-size:clamp(28px,3.2vw,46px);text-wrap:balance}
 .cta h2 em{color:var(--beige)}
 .cta p{margin:0 auto 34px;color:#eadfd0;max-width:520px}
 .cta a{display:inline-block;font:600 12px var(--head);letter-spacing:.26em;text-transform:uppercase;color:#fff;text-decoration:none;border:1px solid var(--beige);padding:18px 38px;transition:background .4s,color .4s}
@@ -116,11 +116,19 @@ dt{color:var(--beige);font:500 10.5px var(--head);letter-spacing:.22em;text-tran
 </div>
 <section class="sec" id="fs"><div class="wrap"><div class="sh"><h2>Dự án <em>nổi bật</em></h2><p>Những công trình PAD muốn giới thiệu kỹ hơn.</p></div><div id="feat"></div></div></section>
 <section class="sec" id="ls"><div class="wrap"><div class="sh"><h2>Thư viện <em>công trình</em></h2><p>Các công trình khác PAD đã thực hiện.</p></div><div class="lib" id="lib"></div></div></section>
-<div class="cta"><h2>Bạn đang tìm một không gian <em>như thế này</em>?</h2><p>Hãy chia sẻ công trình của bạn, PAD sẽ lắng nghe và trao đổi cùng bạn.</p><a href="/#tu-van">Nhận tư vấn</a></div>
+<div class="cta"><h2>Bạn đang tìm một không gian <span style="white-space:nowrap"><em>như thế này</em>?</span></h2><p>Hãy chia sẻ công trình của bạn, PAD sẽ lắng nghe và trao đổi cùng bạn.</p><a href="/#tu-van">Nhận tư vấn</a></div>
 </main>
 <div id="md" role="dialog" aria-modal="true" aria-label="Chi tiết dự án"><button class="x" id="cl" aria-label="Đóng">×</button><div class="pan" id="pc"></div></div>
 <script>
 var P=[
+  /* --- DỰ ÁN MẪU giữ chỗ: thay bằng dự án thật --- */
+  {n:'Tên dự án A',t:'Căn hộ',l:'Quận Hải Châu, Đà Nẵng',y:'2024',h:'Tủ bếp, tủ quần áo, kệ tivi',a:'85m²',k:7,f:1},
+{n:'Tên dự án B',t:'Nhà phố',k:6,f:1},
+{n:'Tên dự án C',t:'Biệt thự',l:'Hòa Vang, Đà Nẵng',k:8,f:1},
+{n:'Tên dự án D',t:'Khách sạn & Villa',y:'2022',k:5},{n:'Tên dự án E',t:'Căn hộ',k:4},{n:'Tên dự án F',t:'Nhà phố',k:3},
+{n:'Tên dự án G',t:'Biệt thự',k:5},{n:'Tên dự án H',t:'Căn hộ',k:3},{n:'Tên dự án I',t:'Nhà phố',k:4},
+{n:'Tên dự án J',t:'Khách sạn & Villa',k:6},{n:'Tên dự án K',t:'Căn hộ',k:2},{n:'Tên dự án L',t:'Biệt thự',k:4},
+
   /* ====== DANH SÁCH DỰ ÁN ======
      Mỗi dự án là một dòng trong dấu { }, cách nhau bằng dấu phẩy.
      Để thêm dự án: sao chép một dòng ví dụ bên dưới, bỏ dấu // ở đầu dòng, rồi sửa nội dung.
