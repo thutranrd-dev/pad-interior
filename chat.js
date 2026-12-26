@@ -105,7 +105,7 @@ function askAI(t,ks){
   if(/cam on|thank/.test(n)){bot('PAD cảm ơn bạn! Cần gì bạn cứ nhắn nhé.');return menu()}
   bot('Câu này mình chưa có thông tin chính xác. Bạn nhắn số điện thoại để đội ngũ PAD gọi lại, hoặc gọi hotline '+HOT+' nhé.');menu();
 }
-function open(){T.hidden=true;W.hidden=false;if(!started){started=true;bot('Xin chào! Mình là trợ lý của PAD Interior. Bạn hỏi tự nhiên nhé, ví dụ "căn hộ 80m² giá thế nào?"');menu()}}
+function open(){T.hidden=true;W.hidden=false;if(!started){started=true;bot('PAD Interior xin kính chào Quý khách. Quý khách đang quan tâm đến giải pháp nội thất cho công trình nào ạ?');menu()}}
 $('pcb').onclick=function(){W.hidden?open():(W.hidden=true)};
 $('pcx').onclick=function(){W.hidden=true};T.onclick=open;
 $('pcf').onsubmit=function(e){e.preventDefault();var t=I.value.trim();if(!t)return;I.value='';add(t,1);handle(t)};
