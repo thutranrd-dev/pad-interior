@@ -19,7 +19,7 @@
       {t:'Trang chủ',h:'/',m:['/','/index.html']},
       {t:'Dự án',h:'/du-an.html',m:['/du-an','/du-an.html']},
       {t:'Về PAD',h:'/ve-pad.html',m:['/ve-pad','/ve-pad.html']},
-      {t:'Quy trình',h:'/#quy-trinh',m:['/quy-trinh','/quy-trinh.html']}
+      {t:'Quy trình',h:'/quy-trinh.html',m:['/quy-trinh','/quy-trinh.html']}
     ],
     cta:{t:'Nhận tư vấn',h:'/#tu-van'}
   };
