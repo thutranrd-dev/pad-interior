@@ -74,10 +74,10 @@
 (function(){
   function tao(){
     var s=document.createElement('style');
-    s.textContent='#len-dau{position:fixed;left:16px;bottom:24px;z-index:38;width:48px;height:48px;border-radius:50%;border:1.5px solid #DACBB6;background:#6D0909;color:#fff;font-size:20px;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.25);opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}#len-dau.hien{opacity:1;visibility:visible}@media(max-width:700px){#len-dau{bottom:84px}}';
+    s.textContent='#len-dau{position:fixed;right:16px;bottom:24px;z-index:38;width:42px;height:42px;padding:0;border-radius:50%;border:1px solid rgba(109,9,9,.18);background:rgba(251,248,243,.88);cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.12);opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}#len-dau::before{content:"";display:block;width:10px;height:10px;margin:4px auto 0;border-top:1.5px solid #6D0909;border-left:1.5px solid #6D0909;transform:rotate(45deg)}#len-dau.hien{opacity:.85;visibility:visible}#len-dau:hover{opacity:1}html #pc{bottom:78px}@media(max-width:700px){#len-dau{bottom:84px}html #pc{bottom:138px}html #pcw{max-height:calc(100vh - 290px)}}';
     document.head.appendChild(s);
     var b=document.createElement('button');
-    b.id='len-dau';b.type='button';b.textContent='↑';b.setAttribute('aria-label','Lên đầu trang');
+      b.id='len-dau';b.type='button';b.setAttribute('aria-label','Lên đầu trang');
     b.onclick=function(){window.scrollTo({top:0,behavior:'smooth'})};
     document.body.appendChild(b);
     window.addEventListener('scroll',function(){b.classList.toggle('hien',window.scrollY>500)},{passive:true});
