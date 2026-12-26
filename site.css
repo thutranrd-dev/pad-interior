@@ -106,4 +106,13 @@ footer{background:#171413;color:#cfc6b8;padding:0;text-align:left;font-size:14px
   .hero p{max-width:720px}
   .cta p,.cta .lead,.list .intro p,.end .lead2{text-align:center;text-wrap:balance}
 }
+/* Tiêu đề không bị rớt một chữ */
+h1,h2,h3{text-wrap:balance !important}
+h2{max-width:1000px !important}
+p,li{text-wrap:pretty}
 
+/* Trang Dự án: căn đều đoạn văn trên máy tính */
+@media(min-width:761px){
+  .intro p,.sh p,.ftxt p{text-align:justify}
+  .list .intro p{text-align:center;text-wrap:balance}
+}
