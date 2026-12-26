@@ -101,3 +101,8 @@ footer{background:#171413;color:#cfc6b8;padding:0;text-align:left;font-size:14px
 #pc #pcb,#pc div.h,#pc div.h span{font-family:var(--head)}
 #pc #pcq button,#pc #pcf button,#pc #pci{font-family:var(--body)}
 *{font-variant-numeric:lining-nums !important}
+@media(min-width:761px){
+  .hero p,.lead,.card p,.row p,.item p,.step p{text-align:justify;text-wrap:pretty}
+  .hero p{max-width:720px}
+  .cta p,.cta .lead,.list .intro p,.end .lead2{text-align:center;text-wrap:balance}
+}
