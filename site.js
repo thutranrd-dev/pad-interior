@@ -70,3 +70,17 @@
 
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
 })();
+/* Nút lên đầu trang */
+(function(){
+  function tao(){
+    var s=document.createElement('style');
+    s.textContent='#len-dau{position:fixed;left:16px;bottom:24px;z-index:38;width:48px;height:48px;border-radius:50%;border:1.5px solid #DACBB6;background:#6D0909;color:#fff;font-size:20px;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.25);opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}#len-dau.hien{opacity:1;visibility:visible}@media(max-width:700px){#len-dau{bottom:84px}}';
+    document.head.appendChild(s);
+    var b=document.createElement('button');
+    b.id='len-dau';b.type='button';b.textContent='↑';b.setAttribute('aria-label','Lên đầu trang');
+    b.onclick=function(){window.scrollTo({top:0,behavior:'smooth'})};
+    document.body.appendChild(b);
+    window.addEventListener('scroll',function(){b.classList.toggle('hien',window.scrollY>500)},{passive:true});
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',tao);else tao();
+})();
