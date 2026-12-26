@@ -71,7 +71,15 @@ function fail(){bot('Chưa gửi được thông tin. Bạn vui lòng gọi hotl
 function send(){step=null;bot('Đang gửi thông tin...');
   fetch(ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({name:lead.name,phone:lead.phone,type:lead.type,area:lead.area,hp:'',page:location.href,ref:'chatbot'})})
   .then(function(){bot('Cảm ơn '+lead.name+'! PAD đã nhận thông tin ('+[lead.type,lead.area,lead.phone].join(', ')+') và sẽ liên hệ sớm.');menu()}).catch(fail)}
-function handle(t){
+var hist=[];
+function askAI(t,ks){
+  hist.push({role:'user',content:t});hist=hist.slice(-5);
+  Q.innerHTML='';var d=add('...');
+  fetch('https://pad-bot.pad-interior.workers.dev',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:hist})})
+  .then(function(r){return r.json()}).then(function(x){if(!x.reply)throw 0;d.textContent=x.reply;down();hist.push({role:'assistant',content:x.reply});menu(ks[0])})
+  .catch(function(){d.remove();if(ks.length)return answer(ks);bot('Quý khách vui lòng để lại số điện thoại hoặc gọi hotline '+HOT+' để PAD hỗ trợ ạ.');menu()});
+}
+   function handle(t){
   var n=norm(t),found=false;
   if(/^(huy|thoi|de sau|khong can)\b/.test(n)&&step)return cancel();
   /* tự nhặt số điện thoại, diện tích, loại công trình trong câu */
@@ -81,6 +89,8 @@ function handle(t){
   TYPES.forEach(function(x){if(x[0].test(n)&&step!=='name'){lead.type=x[1];found=true}});
   var ks=Object.keys(RX).filter(function(k){return RX[k].test(n)}).slice(0,2);
   var asking=/\?|bao nhieu|bao lau|the nao|o dau|la gi|duoc khong|co .+ khong/.test(n);
+  if(p&&!asking){var ten=t.replace(p,' ').replace(/tên( mình| tôi| em)?( là)?|(mình|tôi|em) là|số điện thoại|sđt|sdt|số/gi,' ').replace(/[,.:;\-]/g,' ').replace(/\s+/g,' ').trim();
+  if(/^\p{L}+( \p{L}+){0,3}$/u.test(ten)&&!/(^| )(của|tôi|mình|đây|là|cần|muốn|gọi|tư|nhà|cho)( |$)/i.test(ten)){lead.name=ten;return next()}}
   if(step&&asking){ks.length?ks.forEach(function(k){bot(KB[k])}):bot('Câu này đội ngũ PAD sẽ trả lời bạn trực tiếp.');return next()}
   if(step==='name'){if(p){bot('PAD đã ghi số của bạn. Cho mình xin tên nhé?');return}lead.name=t;return next()}
   if(step==='phone'){if(!p){bot('Số điện thoại chưa đúng, bạn nhập lại giúp mình nhé.');return}return next()}
@@ -88,7 +98,8 @@ function handle(t){
   if(step==='area'){lead.area=lead.area||t;return next()}
   if(p){bot('PAD đã ghi số '+lead.phone+'.');return next()}
   if(/tu van|goi lai|goi cho|dang ky|de lai/.test(n))return next();
-  if(ks.length)return answer(ks);
+    return askAI(t,ks);
+      if(ks.length)return answer(ks);
   if(found){bot('PAD đã ghi nhận'+(lead.type?': '+lead.type:'')+(lead.area?', '+lead.area:'')+'. Bạn muốn được gọi lại để tư vấn và báo giá không?');return chips([LEAD,topic('gia'),topic('quy')])}
   if(/^(xin chao|chao|hello|hi|alo)\b/.test(n)){bot('Xin chào! Bạn đang chuẩn bị làm nội thất cho công trình nào ạ?');return menu()}
   if(/cam on|thank/.test(n)){bot('PAD cảm ơn bạn! Cần gì bạn cứ nhắn nhé.');return menu()}
