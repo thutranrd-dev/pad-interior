@@ -100,3 +100,4 @@ footer{background:#171413;color:#cfc6b8;padding:0;text-align:left;font-size:14px
 /* ---------- Chatbot (đang dùng font cứng trong code riêng) ---------- */
 #pc #pcb,#pc div.h,#pc div.h span{font-family:var(--head)}
 #pc #pcq button,#pc #pcf button,#pc #pci{font-family:var(--body)}
+*{font-variant-numeric:lining-nums !important}
