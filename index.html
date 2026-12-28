@@ -589,11 +589,13 @@ window.addEventListener('load',function(){
 .hero .stats span{display:block;margin-top:14px}
 /* Mũi tên 8 bước */
 .khung-rail{position:relative}
-.mt{position:absolute;top:34%;z-index:2;width:42px;height:42px;padding:0;border-radius:50%;border:1px solid rgba(109,9,9,.18);background:rgba(251,248,243,.92);box-shadow:0 4px 14px rgba(0,0,0,.14);cursor:pointer}
-.mt::before{content:"";display:block;width:10px;height:10px;margin:auto;border-top:1.5px solid #6D0909;border-left:1.5px solid #6D0909}
-.mt.trai{left:-21px}.mt.trai::before{transform:translateX(2px) rotate(-45deg)}
-.mt.phai{right:-21px}.mt.phai::before{transform:translateX(-2px) rotate(135deg)}
-@media(max-width:760px){.mt.trai{left:-12px}.mt.phai{right:-12px}}
+.khung-rail .mt{position:absolute;top:34%;z-index:2;width:42px;height:42px;padding:0;border-radius:50%;border:1px solid rgba(109,9,9,.18);background:rgba(251,248,243,.92);box-shadow:0 4px 14px rgba(0,0,0,.14);cursor:pointer}
+.khung-rail .mt::before{content:"";display:block;width:10px;height:10px;margin:auto;border-top:1.5px solid #6D0909;border-left:1.5px solid #6D0909}
+.khung-rail .mt.trai{left:-21px}.khung-rail .mt.trai::before{transform:translateX(2px) rotate(-45deg)}
+.khung-rail .mt.phai{right:-21px}.khung-rail .mt.phai::before{transform:translateX(-2px) rotate(135deg)}
+@media(max-width:760px){.khung-rail .mt.trai{left:-12px}.khung-rail .mt.phai{right:-12px}}
+/* Tiêu đề: phần chữ nghiêng nằm dòng riêng */
+.hero h1 em{display:block}
 </style>
 <script>
 window.addEventListener('load',function(){
