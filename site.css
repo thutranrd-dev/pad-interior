@@ -117,4 +117,4 @@ p,li{text-wrap:pretty}
   .list .intro p{text-align:center;text-wrap:balance}
 }
 /* Phóng to logo trên menu */
-header .logo img{height:46px !important;width:auto;transform:scale(2.6);transform-origin:left center}
+header .logo img{height:46px !important;width:auto;transform:scale(3.6);transform-origin:left center}
