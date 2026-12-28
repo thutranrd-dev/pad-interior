@@ -570,7 +570,6 @@ window.addEventListener('load',function(){
 (function(){
   var st=document.querySelector('.hero .stats'),h=document.querySelector('.hero h1');
   if(!st||!h)return;
-  h.insertAdjacentElement('afterend',st);
   [].forEach.call(st.querySelectorAll('b'),function(b){
     var m=b.textContent.match(/^([\d.]+)(.*)$/);if(!m)return;
     var dich=Number(m[1].replace(/\./g,'')),sau=m[2],bd=null;
@@ -578,9 +577,43 @@ window.addEventListener('load',function(){
       if(!bd)bd=t;var p=Math.min((t-bd)/1800,1),v=Math.round(dich*(1-Math.pow(1-p,3)));
       b.textContent=v.toLocaleString('vi-VN')+sau;if(p<1)requestAnimationFrame(ve);
     }
-    requestAnimationFrame(ve);
+        new IntersectionObserver(function(e,o){if(e[0].isIntersecting){o.disconnect();requestAnimationFrame(ve)}}).observe(b);
   });
 })();
+</script>
+<style>
+/* Giãn khoảng cách đầu trang */
+.hero h1{margin-bottom:36px}
+.hero p{margin:0 0 44px;line-height:1.9}
+.hero .stats{margin-top:72px;padding-top:44px}
+.hero .stats span{display:block;margin-top:14px}
+/* Mũi tên 8 bước */
+.khung-rail{position:relative}
+.mt{position:absolute;top:34%;z-index:2;width:42px;height:42px;padding:0;border-radius:50%;border:1px solid rgba(109,9,9,.18);background:rgba(251,248,243,.92);box-shadow:0 4px 14px rgba(0,0,0,.14);cursor:pointer}
+.mt::before{content:"";display:block;width:10px;height:10px;margin:auto;border-top:1.5px solid #6D0909;border-left:1.5px solid #6D0909}
+.mt.trai{left:-21px}.mt.trai::before{transform:translateX(2px) rotate(-45deg)}
+.mt.phai{right:-21px}.mt.phai::before{transform:translateX(-2px) rotate(135deg)}
+@media(max-width:760px){.mt.trai{left:-12px}.mt.phai{right:-12px}}
+</style>
+<script>
+window.addEventListener('load',function(){
+  var r=document.querySelector('.nx .rail');if(!r)return;
+  var k=document.createElement('div'),hen;k.className='khung-rail';
+  r.parentNode.insertBefore(k,r);k.appendChild(r);
+  [['trai',-1,'Bước trước'],['phai',1,'Bước sau']].forEach(function(x){
+    var b=document.createElement('button');b.type='button';b.className='mt '+x[0];b.setAttribute('aria-label',x[2]);
+    b.onclick=function(){
+      /* tạm ngừng tự lướt để khách đọc */
+      r.onmouseenter();clearTimeout(hen);hen=setTimeout(r.onmouseleave,8000);
+      var het=r.scrollWidth-r.clientWidth,buoc=r.children[0].offsetWidth+24;
+      var den=r.scrollLeft+x[1]*buoc;
+      if(x[1]>0&&r.scrollLeft>=het-5)den=0;
+      if(x[1]<0&&r.scrollLeft<=5)den=het;
+      r.scrollTo({left:den,behavior:'smooth'});
+    };
+    k.appendChild(b);
+  });
+});
 </script>
 </body>
 </html>
