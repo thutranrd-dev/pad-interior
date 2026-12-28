@@ -15,10 +15,10 @@
     fanpage:'',                                // link fanpage (để trống thì không hiện)
     /* Menu: t = tên hiển thị, h = đường dẫn, m = các địa chỉ của trang đó (để tô sáng mục đang xem).
        Khi trang riêng đã sẵn sàng, đổi h:'/#quy-trinh' thành h:'/quy-trinh.html'. */
-    menu:[
+       menu:[
       {t:'Trang chủ',h:'/',m:['/','/index.html']},
+      {t:'Giới thiệu',h:'/ve-pad.html',m:['/ve-pad','/ve-pad.html']},
       {t:'Dự án',h:'/du-an.html',m:['/du-an','/du-an.html']},
-      {t:'Về PAD',h:'/ve-pad.html',m:['/ve-pad','/ve-pad.html']},
       {t:'Quy trình',h:'/quy-trinh.html',m:['/quy-trinh','/quy-trinh.html']}
     ],
     cta:{t:'Nhận tư vấn',h:'/#tu-van'}
