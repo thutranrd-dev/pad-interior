@@ -118,3 +118,5 @@ p,li{text-wrap:pretty}
 }
 /* Phóng to logo trên menu */
 header .logo img{height:46px !important;width:auto;transform:scale(3.6);transform-origin:left center}
+/* Phóng to logo ở chân trang */
+.ft .brand img{transform:scale(3);transform-origin:left center}
