@@ -4,7 +4,7 @@
    ===================================================================== */
 (function(){
   var C={
-    logo:'images/PAD-Logo.png',               // ảnh logo (để trống '' thì hiện chữ PAD INTERIOR)
+    logo:'images/PADLOGO.png',               // ảnh logo (để trống '' thì hiện chữ PAD INTERIOR)
     tagline:'Sản xuất và thi công nội thất gỗ',
     hotline:'0988.011.110',                    // số hiển thị
     hotlineRaw:'0988011110',                   // số dùng để gọi (không dấu chấm)
@@ -83,4 +83,11 @@
     window.addEventListener('scroll',function(){b.classList.toggle('hien',window.scrollY>500)},{passive:true});
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',tao);else tao();
+})();
+/* Logo trên tab trình duyệt */
+(function(){
+  [].forEach.call(document.querySelectorAll('link[rel~="icon"]'),function(x){x.remove()});
+  var l=document.createElement('link');
+  l.rel='icon';l.type='image/png';l.href='/images/PADLOGO_LOGOMARK.png';
+  document.head.appendChild(l);
 })();
