@@ -116,3 +116,5 @@ p,li{text-wrap:pretty}
   .intro p,.sh p,.ftxt p{text-align:justify}
   .list .intro p{text-align:center;text-wrap:balance}
 }
+/* Phóng to logo trên menu */
+header .logo img{transform:scale(2);transform-origin:left center}
