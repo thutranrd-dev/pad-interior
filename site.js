@@ -91,3 +91,4 @@
   l.rel='icon';l.type='image/png';l.href='/images/PADLOGO_LOGOMARK.png';
   document.head.appendChild(l);
 })();
+header .logo img{height:46px !important;width:auto;transform:scale(3.6);transform-origin:left center}
