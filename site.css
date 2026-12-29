@@ -120,3 +120,6 @@ p,li{text-wrap:pretty}
 header .logo img{height:46px !important;width:auto;transform:scale(3.6);transform-origin:left center}
 /* Phóng to logo ở chân trang */
 .ft .brand img{transform:scale(3);transform-origin:left center}
+/* Logo thẳng lề trái với nội dung */
+.ft .brand img{margin-left:-28px}
+header .logo img{margin-left:-28px}
