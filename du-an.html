@@ -118,7 +118,7 @@ dt{color:var(--beige);font:500 10.5px var(--head);letter-spacing:.22em;text-tran
 <section class="sec" id="ls"><div class="wrap"><div class="sh"><h2>Thư viện <em>công trình</em></h2><p>Các công trình khác PAD đã thực hiện.</p></div><div class="lib" id="lib"></div></div></section>
 <div class="cta"><h2>Bạn đang tìm một không gian <span style="white-space:nowrap"><em>như thế này</em>?</span></h2><p>Hãy chia sẻ công trình của bạn, PAD sẽ lắng nghe và trao đổi cùng bạn.</p><a href="/#tu-van">Nhận tư vấn</a></div>
 </main>
-<div id="md" role="dialog" aria-modal="true" aria-label="Chi tiết dự án"><button class="x" id="cl" aria-label="Đóng">×</button><div class="pan" id="pc"></div></div>
+<div id="md" role="dialog" aria-modal="true" aria-label="Chi tiết dự án"><button class="x" id="cl" aria-label="Đóng">×</button><div class="pan" id="du-an-ct"></div></div>
 <script>
 var P=[
   /* --- DỰ ÁN MẪU giữ chỗ: thay bằng dự án thật --- */
@@ -169,7 +169,7 @@ var t=el('div','ftxt');t.appendChild(el('span','num',pad(nf)));if(p.t)t.appendCh
 else{nl++;var q=el('button','tile rv');q.style.aspectRatio=AR[i%AR.length];q.appendChild(pic(p,i,0));var c=el('i','',p.n);if(p.t)c.appendChild(el('small','',p.t));q.appendChild(c);q.onclick=function(){open(i)};l.appendChild(q)}});
 document.getElementById('fs').style.display=nf?'':'none';document.getElementById('ls').style.display=nl?'':'none';reveal()}
 function open(i){cI=i;cK=0;render();document.getElementById('md').classList.add('on');document.body.style.overflow='hidden';document.getElementById('cl').focus()}
-function render(){var p=P[cI],h=document.getElementById('pc'),n=cnt(p);h.textContent='';
+function render(){var p=P[cI],h=document.getElementById('du-an-ct'),n=cnt(p);h.textContent='';
 var bigw=el('div','big');bigw.appendChild(pic(p,cI,cK,false));
 if(n>1){var pv=el('button','nv p','‹'),nx=el('button','nv n','›');pv.setAttribute('aria-label','Ảnh trước');nx.setAttribute('aria-label','Ảnh sau');pv.onclick=function(){go(-1)};nx.onclick=function(){go(1)};bigw.appendChild(pv);bigw.appendChild(nx);bigw.appendChild(el('span','cnt',pad(cK+1)+'  /  '+pad(n)))}
 h.appendChild(bigw);
